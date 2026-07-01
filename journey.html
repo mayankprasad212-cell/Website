@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiSort Pro 4x | Engineering Journey &amp; Gallery</title>
+  <meta name="description"
+    content="Explore the full engineering journey of LogiSort Pro 4x — development timeline, camera vision core, hardware challenges, solutions, and the complete design gallery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Fira+Code:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    body {
+      background: var(--bg-0);
+      color: var(--text-0);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .nebula-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .nebula-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.1;
+      mix-blend-mode: screen;
+      animation: floatNebula 25s infinite alternate ease-in-out;
+    }
+
+    .nebula-blob-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.35) 0%, transparent 70%);
+      top: 10%;
+      left: -150px;
+    }
+
+    .nebula-blob-2 {
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);
+      bottom: 10%;
+      right: -200px;
+      animation-delay: -7s;
+      animation-duration: 32s;
+    }
+
+    .nebula-blob-3 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+      top: 45%;
+      left: 35%;
+      animation-delay: -14s;
+      animation-duration: 20s;
+    }
+
+    @keyframes floatNebula {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(50px, 80px) scale(1.08); }
+      100% { transform: translate(-30px, -50px) scale(0.92); }
+    }
+
+    .j-hero {
+      position: relative;
+      min-height: 48vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 130px 20px 40px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .j-hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(239, 68, 68, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .j-hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    }
+
+    .j-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      animation: jFadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes jFadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .j-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.15);
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ef4444;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 24px;
+      font-family: var(--mono);
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .j-hero-title {
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, var(--text-0) 0%, var(--text-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .j-hero-title span {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .j-hero-sub {
+      font-size: 17.5px;
+      color: var(--text-2);
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+
+    .dashboard-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      padding: 0 24px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .stat-card-tech {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stat-card-tech:hover {
+      border-color: rgba(239, 68, 68, 0.25);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .stat-details-tech h4 {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text-2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 0 0 3px;
+    }
+
+    .stat-details-tech .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-0);
+      font-family: var(--mono);
+    }
+
+    .j-dashboard-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 30px auto 50px;
+      max-width: 780px;
+      position: sticky;
+      top: 80px;
+      z-index: 90;
+      background: rgba(8, 8, 8, 0.85);
+      backdrop-filter: blur(20px);
+      padding: 8px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .j-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-2);
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .j-tab-btn:hover {
+      color: var(--text-0);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .j-tab-btn.active {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.25);
+      color: #ef4444;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.1);
+    }
+
+    .j-tab-btn .tab-dot {
+      width: 6px;
+      height: 6px;
+      background: #ef4444;
+      border-radius: 50%;
+      opacity: 0;
+      transition: all 0.3s;
+      box-shadow: 0 0 8px #ef4444;
+    }
+
+    .j-tab-btn.active .tab-dot {
+      opacity: 1;
+    }
+
+    .j-tab-panel {
+      display: none;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      animation: fadeInTab 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      position: relative;
+      z-index: 5;
+    }
+
+    .j-tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .timeline-dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .timeline-cards-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-card-interactive {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .timeline-card-interactive::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 3px; height: 100%;
+      background: transparent;
+      transition: background 0.3s;
+    }
+
+    .timeline-card-interactive:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--surface-2);
+      transform: translateX(4px);
+    }
+
+    .timeline-card-interactive.active {
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.03);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .timeline-card-interactive.active::before {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
+
+    .t-phase-label {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: #ef4444;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 6px;
+    }
+
+    .timeline-card-interactive h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-0);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .timeline-card-interactive p {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      transition: color 0.3s;
+    }
+
+    .timeline-card-interactive.active p {
+      color: var(--text-1);
+    }
+
+    .t-step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-family: var(--mono);
+      background: var(--bg-1);
+      color: var(--text-2);
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .timeline-card-interactive.active .t-step-badge {
+      background: rgba(239, 68, 68, 0.08);
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .terminal-sandbox-col {
+      position: sticky;
+      top: 170px;
+    }
+
+    .terminal-window {
+      background: #030303;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .terminal-header {
+      background: #080808;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .terminal-dot.red { background: #ef4444; }
+    .terminal-dot.yellow { background: #f59e0b; }
+    .terminal-dot.green { background: #10b981; }
+
+    .terminal-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-2);
+      letter-spacing: 0.05em;
+    }
+
+    .terminal-body {
+      padding: 20px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .terminal-log-header {
+      color: #ef4444;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .terminal-log-output {
+      color: #a3a3a3;
+      margin-bottom: 18px;
+      min-height: 50px;
+    }
+
+    .terminal-media-screen {
+      width: 100%;
+      aspect-ratio: 16/11;
+      background: #080808;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .terminal-media-screen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+      background-size: 100% 4px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .terminal-media-screen img, .terminal-media-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .terminal-no-media {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--text-2);
+      text-align: center;
+      padding: 20px;
+      background: #050505;
+    }
+
+    .terminal-no-media i {
+      font-size: 28px;
+      color: rgba(255, 255, 255, 0.1);
+      margin-bottom: 12px;
+    }
+
+    .cam-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: all 0.3s;
+      backdrop-filter: blur(8px);
+    }
+
+    .highlight-card:hover {
+      background: var(--surface-2);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .highlight-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .highlight-card p {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .cam-feed-mock {
+      position: relative;
+      background: #030303;
+      border-radius: 20px;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cam-feed-label {
+      position: absolute;
+      top: 14px; left: 14px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 15;
+    }
+
+    .cam-feed-label span {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: blink 1.2s infinite;
+      box-shadow: 0 0 6px #10b981;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .cam-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .cam-scanner-line {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to bottom, transparent, rgba(16, 185, 129, 0.8), transparent);
+      left: 0;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+      animation: laserScan 4s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes laserScan {
+      0% { top: 0%; }
+      50% { top: 100%; }
+      100% { top: 0%; }
+    }
+
+    .cam-target-box {
+      position: absolute;
+      border: 2px solid #10b981;
+      background: rgba(16, 185, 129, 0.03);
+      z-index: 8;
+      pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+    }
+
+    .cam-target-label {
+      position: absolute;
+      top: -21px;
+      left: -2px;
+      background: #10b981;
+      color: #000;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 2px 2px 0 0;
+      white-space: nowrap;
+    }
+
+    .cam-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.6) 100%);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .cam-feed-center {
+      position: absolute;
+      z-index: 6;
+      color: rgba(16, 185, 129, 0.12);
+      font-size: 40px;
+      pointer-events: none;
+    }
+
+    .cam-feed-values {
+      position: absolute;
+      bottom: 12px; left: 12px; right: 12px;
+      background: rgba(5, 5, 5, 0.95);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #8c8c8c;
+      display: flex;
+      justify-content: space-between;
+      z-index: 15;
+      backdrop-filter: blur(8px);
+    }
+
+    .log-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+    }
+
+    .log-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(8px);
+      position: relative;
+    }
+
+    .log-card:hover {
+      background: var(--surface-2);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .log-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-family: var(--mono);
+      color: #ef4444;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .log-ticket-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #10b981;
+    }
+
+    .log-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-0);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .log-card .issue, .log-card .solution {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .log-card .issue {
+      background: rgba(239, 68, 68, 0.03);
+      border-left: 2px solid #ef4444;
+      color: var(--text-2);
+      margin-bottom: 12px;
+    }
+
+    .log-card .solution {
+      background: rgba(16, 185, 129, 0.03);
+      border-left: 2px solid #10b981;
+      color: var(--text-1);
+    }
+
+    .log-card .issue strong, .log-card .solution strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .log-card .issue strong { color: #ef4444; }
+    .log-card .solution strong { color: #10b981; }
+
+    .gallery-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: var(--mono);
+    }
+
+    .gallery-filter-btn:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-0);
+    }
+
+    .gallery-filter-btn.active {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.25);
+      color: #ef4444;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .gallery-preview {
+      width: 100%;
+      height: 180px;
+      background: #020202;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-item:hover .gallery-preview img {
+      transform: scale(1.04);
+    }
+
+    .gallery-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      font-size: 9px;
+      font-weight: 700;
+      font-family: var(--mono);
+      padding: 4px 10px;
+      background: rgba(3, 3, 3, 0.8);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .gallery-item[data-category="design"] .gallery-tag { color: #ef4444; border-color: rgba(239,68,68,0.2); }
+    .gallery-item[data-category="embedded"] .gallery-tag { color: #3b82f6; border-color: rgba(59,130,246,0.2); }
+    .gallery-item[data-category="vision"] .gallery-tag { color: #10b981; border-color: rgba(16,185,129,0.2); }
+    .gallery-item[data-category="triumph"] .gallery-tag { color: #f59e0b; border-color: rgba(245,158,11,0.2); }
+
+    .gallery-info {
+      padding: 18px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gallery-info h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-0);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .gallery-info p {
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 10px;
+      font-family: var(--mono);
+      color: #6b6b6b;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      padding-top: 10px;
+    }
+
+    .gallery-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .gallery-meta i {
+      color: #ef4444;
+      font-size: 9px;
+    }
+
+    .gallery-preview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-item:hover .gallery-preview video {
+      transform: scale(1.04);
+    }
+    .video-overlay-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.3);
+      color: #fff;
+      font-size: 20px;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 5;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      margin: auto;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+    }
+    .gallery-item:hover .video-overlay-btn {
+      background: #ef4444;
+      color: #fff;
+      transform: scale(1.08);
+      border-color: transparent;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+    }
+
+    .j-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 3, 3, 0.96);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .j-lightbox.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .j-lightbox-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      background: none;
+      border: none;
+      color: var(--text-2);
+      font-size: 36px;
+      cursor: pointer;
+      transition: color 0.3s, transform 0.3s;
+      z-index: 1010;
+    }
+    .j-lightbox-close:hover {
+      color: #ef4444;
+      transform: rotate(90deg);
+    }
+    .j-lightbox-prev, .j-lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-1);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      z-index: 1010;
+      backdrop-filter: blur(10px);
+    }
+    .j-lightbox-prev:hover, .j-lightbox-next:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.25);
+      color: #ef4444;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.15);
+    }
+    .j-lightbox-prev { left: 40px; }
+    .j-lightbox-next { right: 40px; }
+    .j-lightbox-content {
+      max-width: 80vw;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: zoomInLight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes zoomInLight {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .j-lightbox-content img, .j-lightbox-content video {
+      max-width: 100%;
+      max-height: 60vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      object-fit: contain;
+    }
+    .j-lightbox-caption {
+      margin-top: 20px;
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+    .j-lightbox-caption h3 {
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .j-lightbox-caption p {
+      color: var(--text-2);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="nebula-container">
+    <div class="nebula-blob nebula-blob-1"></div>
+    <div class="nebula-blob nebula-blob-2"></div>
+    <div class="nebula-blob nebula-blob-3"></div>
+  </div>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-progress-bar" id="nav-progress-bar"></div>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <span class="logo-glyph">⭡</span>
+      </div>
+      <div class="nav-logo-text">
+        LogiSort<em>Pro 4x</em>
+      </div>
+      <div class="nav-status-dot"><span></span>Live</div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <div class="nav-hover-pill" id="nav-hover-pill"></div>
+      <li><a href="index.html#hero">Home</a></li>
+      <li><a href="index.html#problem">Problem</a></li>
+      <li><a href="index.html#solution">Solution</a></li>
+      <li><a href="index.html#tech">Tech Stack</a></li>
+      <li><a href="index.html#hardware">Hardware</a></li>
+      <li><a href="index.html#webapp">Web App</a></li>
+      <li><a href="index.html#team">Team</a></li>
+      <li><a href="index.html#mentors">Mentor</a></li>
+      <li><a href="index.html#github">GitHub</a></li>
+      <li><a href="index.html#uses">Apps</a></li>
+      <li><a href="journey.html" class="nav-journey-btn active"><i class="fa-solid fa-compass"></i> Journey</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-cta" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-arrow-left"></i> Back to Main
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="j-hero">
+    <div class="j-hero-bg"></div>
+    <div class="j-hero-grid"></div>
+    <div class="j-hero-content">
+      <div class="j-hero-badge" data-key="j-hero-badge">
+        <span class="badge-dot"></span>
+        3 Weeks of Nonstop Prototyping &amp; Gating
+      </div>
+      <h1 class="j-hero-title" data-key="j-hero-title">
+        Engineering Cockpit &amp; <span>Diagnostic Log</span>
+      </h1>
+      <p class="j-hero-sub" data-key="j-hero-sub">
+        Explore the real telemetry, timeline milestones, hardware incident tickets, and media records. No mockups, no stock assets — just raw engineering.
+      </p>
+    </div>
+  </section>
+
+<div class="j-dashboard-tabs">
+    <button class="j-tab-btn active" data-target="timeline-panel">
+      <span class="tab-dot"></span>
+      <i class="fa-solid fa-timeline"></i> <span data-key="tab-timeline">Dev Timeline</span>
+    </button>
+    <button class="j-tab-btn" data-target="vision-panel">
+      <span class="tab-dot"></span>
+      <i class="fa-solid fa-camera"></i> <span data-key="tab-vision">Vision Engine</span>
+    </button>
+    <button class="j-tab-btn" data-target="challenges-panel">
+      <span class="tab-dot"></span>
+      <i class="fa-solid fa-triangle-exclamation"></i> <span data-key="tab-challenges">Incident Logs</span>
+    </button>
+    <button class="j-tab-btn" data-target="gallery-panel">
+      <span class="tab-dot"></span>
+      <i class="fa-solid fa-box-open"></i> <span data-key="tab-gallery">Media Archives</span>
+    </button>
+  </div>
+
+  <div class="j-tab-panel active" id="timeline-panel">
+    <div class="timeline-dashboard-grid">
+      <div class="timeline-cards-col">
+        <div class="timeline-card-interactive active" data-index="0">
+          <div class="t-phase-label" data-key="j-time-phase-0">Phase 1: Design &amp; Math</div>
+          <h3 data-key="j-time-title-0">Parametric Blueprinting &amp; Friction Math</h3>
+          <p data-key="j-time-desc-0">Conveyor dynamic modeling in SolidWorks. Calculated sliding friction coefficients, belt velocities, and servo swing gate tolerances to prevent collision issues.</p>
+        </div>
+        <div class="timeline-card-interactive" data-index="1">
+          <div class="t-phase-label" data-key="j-time-phase-1">Phase 2: Embedded Assembly</div>
+          <h3 data-key="j-time-title-1">ESP32 Integration &amp; Sensor Calibration</h3>
+          <p data-key="j-time-desc-1">Wired breadboard controls, mounted Sharp IR distance sensors for detecting packages, and debugged C++ PWM duty cycles for the high-torque MG996R gate servo.</p>
+        </div>
+        <div class="timeline-card-interactive" data-index="2">
+          <div class="t-phase-label" data-key="j-time-phase-2">Phase 3: Structural Prototyping</div>
+          <h3 data-key="j-time-title-2">Conveyor Frame Construction &amp; Belt Pulley Alignment</h3>
+          <p data-key="j-time-desc-2">Assembled the physical frame with aluminum profiles and BO motor drives. Installed custom PLA+ camera mounts and tested tracking accuracy on the belt track.</p>
+        </div>
+        <div class="timeline-card-interactive" data-index="3">
+          <div class="t-phase-label" data-key="j-time-phase-3">Phase 4: OpenCV Core</div>
+          <h3 data-key="j-time-title-3">Computer Vision HSV Calibration</h3>
+          <p data-key="j-time-desc-3">Configured HSV color segmentation masks on the Raspberry Pi 5 to differentiate packages (Red, Green, Blue) under varying ambient lighting conditions.</p>
+        </div>
+        <div class="timeline-card-interactive" data-index="4">
+          <div class="t-phase-label" data-key="j-time-phase-4">Phase 5: Victory</div>
+          <h3 data-key="j-time-title-4">Delhi Hackathon Victory &amp; Telemetry Deploy</h3>
+          <p data-key="j-time-desc-4">Integrated WebGL real-time canvases, WebSockets telemetry, and won 1st Place at the national hackathon with our live-sorting setup.</p>
+        </div>
+      </div>
+
+      <div class="terminal-sandbox-col">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+            </div>
+            <div class="terminal-title">TELEMETRY_VIEWER.exe</div>
+            <div></div>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-log-header">LOG: PHASE_ACTIVE_MEDIA</div>
+            <div class="terminal-log-output" id="terminal-text-log">
+              [SYSTEM] Telemetry initialized. Select a milestone to view physical media logs and engineering details.
+            </div>
+            <div class="terminal-media-screen" id="terminal-screen">
+              <div class="terminal-no-media">
+                <i class="fa-solid fa-terminal"></i>
+                <span>Awaiting diagnostic input...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="j-tab-panel" id="vision-panel">
+    <div class="cam-grid">
+      <div class="cam-info">
+        <div class="highlight-card">
+          <h3 data-key="j-cam-feat-title-0">Logitech C270 Integration</h3>
+          <p data-key="j-cam-feat-desc-0">We chose the Logitech C270 camera for its reliable 720p MJPEG output and standard UVC interface, mounting it 32cm directly above the conveyor sorting belt for flat orthogonal perspective scanning.</p>
+        </div>
+        <div class="highlight-card">
+          <h3 data-key="j-cam-feat-title-1">OpenCV Mask Segmentation</h3>
+          <p data-key="j-cam-feat-desc-1">Our detection pipeline runs at 48+ FPS on a Raspberry Pi 5. It uses HSV thresholding masks to isolate packages from the conveyor belt background, filtering out shadows and reflections.</p>
+        </div>
+        <div class="highlight-card">
+          <h3 data-key="j-cam-feat-title-2">High-Speed Serial Communication</h3>
+          <p data-key="j-cam-feat-desc-2">The Raspberry Pi 5 sends compact 1-byte command vectors over serial at 115200 baud to the ESP32. The ESP32 triggers the appropriate servo gates with microsecond timing matching the belt speed.</p>
+        </div>
+      </div>
+
+      <div class="cam-feed-mock">
+        <div class="cam-feed-label"><span></span>LIVE_FEED_SIMULATOR</div>
+        <div class="cam-feed-center"><i class="fa-solid fa-crosshairs"></i></div>
+        <div class="cam-feed-values">
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="j-tab-panel" id="challenges-panel">
+    <div class="log-grid">
+      <div class="log-card">
+        <div class="log-card-header">
+          <span>TICKET-001 · Priority: Critical</span>
+          <span class="log-ticket-status"><i class="fa-solid fa-circle-check"></i> RESOLVED</span>
+        </div>
+        <h3 data-key="j-log-title-0">High-Speed PWM Servo Gate Bounce</h3>
+        <div class="issue">
+          <strong data-key="lbl-incident-issue">Incident Issue:</strong>
+          <span data-key="j-log-issue-0">The MG996R gates bounced violently when stopping, causing light packages to deflect backwards and stall the sorting conveyor.</span>
+        </div>
+        <div class="solution">
+          <strong data-key="lbl-incident-sol">Engineering Resolution:</strong>
+          <span data-key="j-log-sol-0">Implemented deceleration scaling loops in C++ firmware, creating smooth braking curves instead of abrupt binary position sets.</span>
+        </div>
+      </div>
+
+      <div class="log-card">
+        <div class="log-card-header">
+          <span>TICKET-002 · Priority: High</span>
+          <span class="log-ticket-status"><i class="fa-solid fa-circle-check"></i> RESOLVED</span>
+        </div>
+        <h3 data-key="j-log-title-1">Optical Noise from Fluorescent Overhead Lights</h3>
+        <div class="issue">
+          <strong data-key="lbl-incident-issue">Incident Issue:</strong>
+          <span data-key="j-log-issue-1">Fluorescent lighting in the hackathon venue flickered, causing severe OpenCV HSV boundary drift and package classification failures.</span>
+        </div>
+        <div class="solution">
+          <strong data-key="lbl-incident-sol">Engineering Resolution:</strong>
+          <span data-key="j-log-sol-1">Updated OpenCV filters to calculate dynamic HSV offset bounds, normalizing frame brightness on every update.</span>
+        </div>
+      </div>
+
+      <div class="log-card">
+        <div class="log-card-header">
+          <span>TICKET-003 · Priority: High</span>
+          <span class="log-ticket-status"><i class="fa-solid fa-circle-check"></i> RESOLVED</span>
+        </div>
+        <h3 data-key="j-log-title-2">Intermittent Signal Dropout over Long Wires</h3>
+        <div class="issue">
+          <strong data-key="lbl-incident-issue">Incident Issue:</strong>
+          <span data-key="j-log-issue-2">Sharp IR sensors suffered noise and spurious readings when the conveyor motor was running due to EMI over long wiring tracks.</span>
+        </div>
+        <div class="solution">
+          <strong data-key="lbl-incident-sol">Engineering Resolution:</strong>
+          <span data-key="j-log-sol-2">Soldered 0.1uF bypass capacitors directly to the sensor leads and implemented a software rolling-average filter.</span>
+        </div>
+      </div>
+
+      <div class="log-card">
+        <div class="log-card-header">
+          <span>TICKET-004 · Priority: Critical</span>
+          <span class="log-ticket-status"><i class="fa-solid fa-circle-check"></i> RESOLVED</span>
+        </div>
+        <h3 data-key="j-log-title-3">Frame Buffer Desync &amp; System Stalling</h3>
+        <div class="issue">
+          <strong data-key="lbl-incident-issue">Incident Issue:</strong>
+          <span data-key="j-log-issue-3">Logitech C270 internal frame buffering caused a 300ms capture latency, resulting in servos activating after packages had already passed.</span>
+        </div>
+        <div class="solution">
+          <strong data-key="lbl-incident-sol">Engineering Resolution:</strong>
+          <span data-key="j-log-sol-3">Created a multi-threaded frame reader in Python, constantly discarding old frames to guarantee real-time sorting.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="j-tab-panel" id="gallery-panel">
+    <div class="gallery-filter-bar">
+      <button class="gallery-filter-btn active" data-filter="all" data-key="gal-btn-all">All Media</button>
+      <button class="gallery-filter-btn" data-filter="design" data-key="gal-btn-w1">Week 1: Sourcing</button>
+      <button class="gallery-filter-btn" data-filter="embedded" data-key="gal-btn-w2">Week 2: Electronics</button>
+      <button class="gallery-filter-btn" data-filter="vision" data-key="gal-btn-w3">Week 3: OpenCV Core</button>
+      <button class="gallery-filter-btn" data-filter="triumph" data-key="gal-btn-victory">Victory</button>
+      <button class="gallery-filter-btn" data-filter="image" data-key="gal-btn-images">Images</button>
+      <button class="gallery-filter-btn" data-filter="video" data-key="gal-btn-videos">Videos</button>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item visible" data-category="design" data-type="image" id="j-gal-item-0">
+        <div class="gallery-tag" data-key="j-gal-tag-0">Sourcing</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-12 at 3.22.48 PM.jpeg" alt="LogiSort Sourced Parts Layout" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-0">Sourcing Raw Components</h3>
+          <p data-key="j-gal-desc-0">Conveyor motor, chassis profiles, control board, and Sharp IR distance sensors sorted on the table.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-1">
+        <div class="gallery-tag" data-key="j-gal-tag-1">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-18 at 11.37.58 AM.jpeg" alt="ESP32 Breadboard Prototype" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-1">ESP32 Control Wiring</h3>
+          <p data-key="j-gal-desc-1">Breadboard prototype wiring for ESP32 and testing Sharp IR distance sensors.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="video" id="j-gal-item-2">
+        <div class="gallery-tag" data-key="j-gal-tag-2">Embedded</div>
+        <div class="gallery-preview">
+          <div class="video-overlay-btn"><i class="fa-solid fa-play"></i></div>
+          <video src="journey/WhatsApp Video 2026-06-18 at 12.30.30 PM.mp4" loop muted playsinline></video>
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-2">Conveyor Frame Running</h3>
+          <p data-key="j-gal-desc-2">Conveyor belt frame assembled and running with its geared DC motor drive.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-video"></i> Video</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="video" id="j-gal-item-3">
+        <div class="gallery-tag" data-key="j-gal-tag-3">Embedded</div>
+        <div class="gallery-preview">
+          <div class="video-overlay-btn"><i class="fa-solid fa-play"></i></div>
+          <video src="journey/WhatsApp Video 2026-06-18 at 7.18.47 PM.mp4" loop muted playsinline></video>
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-3">Conveyor Belt Tracking Test</h3>
+          <p data-key="j-gal-desc-3">Verifying belt alignment and tracking under constant motor velocity.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-video"></i> Video</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-4">
+        <div class="gallery-tag" data-key="j-gal-tag-4">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-19 at 4.26.06 PM.jpeg" alt="Conveyor Belt Sensor Bracket" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-4">Conveyor Sensor Holder</h3>
+          <p data-key="j-gal-desc-4">Sharp IR distance sensors mounted on a support frame for tracking package arrival.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-5">
+        <div class="gallery-tag" data-key="j-gal-tag-5">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-19 at 4.26.07 PM.jpeg" alt="Servo Gate Mount Bracket" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-5">Servo Gate Bracket</h3>
+          <p data-key="j-gal-desc-5">Close up showing mounting structure for the sorting gate servos.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-6">
+        <div class="gallery-tag" data-key="j-gal-tag-6">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-19 at 4.26.09 PM.jpeg" alt="Electronics Power Assembly" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-6">Electronics &amp; Power Rails</h3>
+          <p data-key="j-gal-desc-6">Power distributions block wiring to supply ESP32 controls and high current gate servos.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-7">
+        <div class="gallery-tag" data-key="j-gal-tag-7">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-19 at 4.27.06 PM.jpeg" alt="Sensors Telemetry Bench Calibration" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-7">Bench Sensor Testing</h3>
+          <p data-key="j-gal-desc-7">Calibrating analog voltages from the distance sensor array with static target items.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="video" id="j-gal-item-8">
+        <div class="gallery-tag" data-key="j-gal-tag-8">Embedded</div>
+        <div class="gallery-preview">
+          <div class="video-overlay-btn"><i class="fa-solid fa-play"></i></div>
+          <video src="journey/WhatsApp Video 2026-06-19 at 4.27.05 PM.mp4" loop muted playsinline></video>
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-8">Servo Deceleration Test</h3>
+          <p data-key="j-gal-desc-8">Testing smooth gate servo operations to resolve gate deflector bounce.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-video"></i> Video</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-9">
+        <div class="gallery-tag" data-key="j-gal-tag-9">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-22 at 5.09.23 PM.jpeg" alt="Conveyor Mechanical Build" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-9">Conveyor Mechanical Build</h3>
+          <p data-key="j-gal-desc-9">Full physical frame profiles of the sorting conveyor belt loop.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="vision" data-type="image" id="j-gal-item-10">
+        <div class="gallery-tag" data-key="j-gal-tag-10">Vision</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-22 at 5.09.24 PM (1).jpeg" alt="Logitech Camera Bracket mount" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-10">Logitech Camera Mount</h3>
+          <p data-key="j-gal-desc-10">Logitech camera installed on its elevated structural frame directly above sorting area.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-11">
+        <div class="gallery-tag" data-key="j-gal-tag-11">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-22 at 5.09.24 PM.jpeg" alt="Main Controller Enclosure Box" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-11">Main Control Box</h3>
+          <p data-key="j-gal-desc-11">Housing layout box for power supplies, relays, and motor driving modules.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-12">
+        <div class="gallery-tag" data-key="j-gal-tag-12">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-22 at 5.09.25 PM (1).jpeg" alt="Chassis Acrylic Plate base" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-12">Chassis Structural Plate</h3>
+          <p data-key="j-gal-desc-12">Precision cut acrylic base support frame holding the conveyor system components.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-13">
+        <div class="gallery-tag" data-key="j-gal-tag-13">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-22 at 5.09.25 PM.jpeg" alt="Conveyor belt rollers align" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-13">Conveyor Belt Pulley</h3>
+          <p data-key="j-gal-desc-13">Conveyor pulley roller bearings and tracking guides adjustments.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="embedded" data-type="image" id="j-gal-item-14">
+        <div class="gallery-tag" data-key="j-gal-tag-14">Embedded</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-22 at 5.09.26 PM.jpeg" alt="Power and Control wiring lines" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-14">Power Interface Routing</h3>
+          <p data-key="j-gal-desc-14">Wiring harness channels run along the aluminum frame profiles to eliminate noise spikes.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="vision" data-type="image" id="j-gal-item-15">
+        <div class="gallery-tag" data-key="j-gal-tag-15">Vision</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-23 at 6.31.42 PM (1).jpeg" alt="OpenCV HSV mask calibration GUI" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-15">HSV Boundary Masking</h3>
+          <p data-key="j-gal-desc-15">Calibrating color mask limits in OpenCV dynamically under fluorescent lights.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="vision" data-type="image" id="j-gal-item-16">
+        <div class="gallery-tag" data-key="j-gal-tag-16">Vision</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-23 at 6.31.42 PM.jpeg" alt="OpenCV mask segmenting package" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-16">Package Color Identification</h3>
+          <p data-key="j-gal-desc-16">Verifying color threshold reliability with blue target boxes during sorting tests.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="triumph" data-type="image" id="j-gal-item-17">
+        <div class="gallery-tag" data-key="j-gal-tag-17">Triumph</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-25 at 5.52.15 PM (1).jpeg" alt="Hackathon Sorting Rig table setup" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-17">Hackathon Booth Setup</h3>
+          <p data-key="j-gal-desc-17">LogiSort conveyor sorting rig fully assembled on the Delhi Hackathon presentation table.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="triumph" data-type="image" id="j-gal-item-18">
+        <div class="gallery-tag" data-key="j-gal-tag-18">Triumph</div>
+        <div class="gallery-preview">
+          <img src="journey/WhatsApp Image 2026-06-25 at 5.52.15 PM.jpeg" alt="LogiSort Pro 4x sorting belt detailed" loading="lazy">
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-18">LogiSort Assembly Detail</h3>
+          <p data-key="j-gal-desc-18">Detail view showing physical diverter gates, camera frame, and packages on the belt.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-image"></i> Image</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="triumph" data-type="video" id="j-gal-item-19">
+        <div class="gallery-tag" data-key="j-gal-tag-19">Triumph</div>
+        <div class="gallery-preview">
+          <div class="video-overlay-btn"><i class="fa-solid fa-play"></i></div>
+          <video src="journey/WhatsApp Video 2026-06-25 at 5.52.18 PM.mp4" loop muted playsinline></video>
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-19">Live Sorting Demo</h3>
+          <p data-key="j-gal-desc-19">LogiSort sorting packages by color dynamically at the national hackathon.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-video"></i> Video</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item visible" data-category="triumph" data-type="video" id="j-gal-item-20">
+        <div class="gallery-tag" data-key="j-gal-tag-20">Triumph</div>
+        <div class="gallery-preview">
+          <div class="video-overlay-btn"><i class="fa-solid fa-play"></i></div>
+          <video src="journey/WhatsApp Video 2026-06-25 at 5.52.19 PM.mp4" loop muted playsinline></video>
+        </div>
+        <div class="gallery-info">
+          <h3 data-key="j-gal-title-20">Sorting Actuator Verification</h3>
+          <p data-key="j-gal-desc-20">Gate servos actuating to direct blue, green, and red packages into sorting zones.</p>
+          <div class="gallery-meta">
+                        <span><i class="fa-solid fa-video"></i> Video</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-top" style="grid-template-columns:1fr; text-align:center; justify-items:center;">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-glyph">⭡</span> LogiSort<em>Pro 4x</em>
+          </div>
+          <p class="footer-tagline">Advanced Automated Vision Sorting Systems</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-info">
+          <p class="footer-copyright">&copy; 2026 LogiSort Team. Delhi Hackathon. All rights reserved.</p>
+          <p class="footer-version">v4.2.1 · LogiSort Pro 4x</p>
+        </div>
+        <div class="footer-bottom-credits">
+          <p>Created by the LogiSort Dev Team</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    (function () {
+      const navbar = document.getElementById('navbar');
+      const progressBar = document.getElementById('nav-progress-bar');
+      if (!navbar || !progressBar) return;
+
+      let ticking = false;
+
+      function update() {
+        const scrollY = window.scrollY;
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = total > 0 ? scrollY / total : 0;
+
+        progressBar.style.transform = `scaleX(${pct})`;
+        navbar.classList.toggle('scrolled', scrollY > 40);
+
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+
+      update();
+    })();
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.log-card, .gallery-item').forEach((el, i) => {
+      el.style.transitionDelay = (i % 3) * 0.05 + 's';
+      revealObs.observe(el);
+    });
+
+    (function () {
+
+      const tabBtns = document.querySelectorAll('.j-tab-btn');
+      const panels = document.querySelectorAll('.j-tab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          panels.forEach(p => p.classList.remove('active'));
+
+          this.classList.add('active');
+          const targetId = this.getAttribute('data-target');
+          document.getElementById(targetId).classList.add('active');
+
+          window.dispatchEvent(new Event('resize'));
+        });
+      });
+
+      const milestoneMedia = {
+        0: {
+          type: 'image',
+          src: 'journey/WhatsApp Image 2026-06-12 at 3.22.48 PM.jpeg',
+          log: '[INIT] Sourcing components.\n[LOG] Found conveyor motor, aluminum frames, Sharp IR distance sensors, and control board box.\n[STATUS] Hardware components verified.'
+        },
+        1: {
+          type: 'image',
+          src: 'journey/WhatsApp Image 2026-06-18 at 11.37.58 AM.jpeg',
+          log: '[BUILD] Embedded ESP32 Circuitry.\n[LOG] Wired IR sensor array. Configured PWM C++ duty cycles.\n[STATUS] Microcontroller gates controller loaded.'
+        },
+        2: {
+          type: 'image',
+          src: 'journey/WhatsApp Image 2026-06-22 at 5.09.24 PM (1).jpeg',
+          log: '[BUILD] Conveyor Chassis Build.\n[LOG] Solder-wiring power rails, rollers, and motor harness.\n[STATUS] Frame structural assembly operational.'
+        },
+        3: {
+          type: 'image',
+          src: 'journey/WhatsApp Image 2026-06-23 at 6.31.42 PM (1).jpeg',
+          log: '[CALIBRATION] OpenCV HSV Color Segmentation.\n[LOG] Tuned color thresholds for RED, GREEN, BLUE packages.\n[STATUS] Detection thread running at 48+ FPS.'
+        },
+        4: {
+          type: 'video',
+          src: 'journey/WhatsApp Video 2026-06-25 at 5.52.18 PM.mp4',
+          log: '[DEPLOY] Takumi Delhi Hackathon.\n[LOG] WebSockets telemetry feed, live sorting run demo.\n[STATUS] First-place victory validated.'
+        }
+      };
+
+      const timelineCards = document.querySelectorAll('.timeline-card-interactive');
+      const terminalTextLog = document.getElementById('terminal-text-log');
+      const terminalScreen = document.getElementById('terminal-screen');
+
+      function loadMilestoneSandbox(index) {
+        const data = milestoneMedia[index];
+        if (!data) return;
+
+        terminalTextLog.innerHTML = data.log.replace(/\n/g, '<br>');
+
+        terminalScreen.innerHTML = '';
+        if (data.type === 'image') {
+          const img = document.createElement('img');
+          img.src = data.src;
+          img.alt = 'Milestone Media';
+          terminalScreen.appendChild(img);
+        } else if (data.type === 'video') {
+          const video = document.createElement('video');
+          video.src = data.src;
+          video.autoplay = true;
+          video.loop = true;
+          video.muted = true;
+          video.playsInline = true;
+          terminalScreen.appendChild(video);
+        }
+      }
+
+      timelineCards.forEach(card => {
+        card.addEventListener('click', function () {
+          timelineCards.forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+          const index = parseInt(this.getAttribute('data-index'), 10);
+          loadMilestoneSandbox(index);
+        });
+      });
+
+      loadMilestoneSandbox(0);
+    })();
+
+    (function () {
+      const mockFeed = document.querySelector('.cam-feed-mock');
+      if (!mockFeed) return;
+
+      mockFeed.innerHTML += `
+        <div class="cam-grid-overlay"></div>
+        <div class="cam-scanner-line"></div>
+        <div class="cam-vignette"></div>
+        <div class="cam-target-box" id="cv-box" style="width: 130px; height: 130px; left: 35%; top: 25%; border-color: var(--primary); box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);">
+          <div class="cam-target-label" id="cv-label" style="background-color: var(--primary); color: #fff;">RED_PKG : 98.4%</div>
+        </div>
+      `;
+
+      const cvBox = document.getElementById('cv-box');
+      const cvLabel = document.getElementById('cv-label');
+
+      const packages = [
+        { label: 'RED_PKG', color: '#ef4444', gate: 'GATE_A', hsv: '0–10, 140–255, 100–255' },
+        { label: 'GREEN_PKG', color: '#10b981', gate: 'GATE_C', hsv: '35–85, 100–255, 80–255' },
+        { label: 'BLUE_PKG', color: '#3b82f6', gate: 'GATE_B', hsv: '100–140, 120–255, 90–255' }
+      ];
+
+      const statValues = document.querySelector('.cam-feed-values');
+      let frameCount = 291;
+
+      function updateCVFeed() {
+        const pkg = packages[Math.floor(Math.random() * packages.length)];
+        const width = Math.floor(Math.random() * 50) + 90;
+        const height = Math.floor(Math.random() * 50) + 90;
+        const left = Math.floor(Math.random() * 30) + 25;
+        const top = Math.floor(Math.random() * 25) + 25;
+        const conf = (Math.random() * 2 + 97.2).toFixed(1);
+
+        if (cvBox) {
+          cvBox.style.width = `${width}px`;
+          cvBox.style.height = `${height}px`;
+          cvBox.style.left = `${left}%`;
+          cvBox.style.top = `${top}%`;
+          cvBox.style.borderColor = pkg.color;
+          cvBox.style.boxShadow = `0 0 20px ${pkg.color}55`;
+        }
+
+        if (cvLabel) {
+          cvLabel.style.backgroundColor = pkg.color;
+          cvLabel.style.color = pkg.color === '#10b981' ? '#000' : '#fff';
+          cvLabel.textContent = `${pkg.label} : ${conf}%`;
+        }
+
+        if (statValues) {
+          statValues.innerHTML = `
+            <div>TARGET: <strong style="color: ${pkg.color}; text-shadow: 0 0 8px ${pkg.color}55">${pkg.label} → ${pkg.gate}</strong></div>
+            <div>HSV: <strong style="color: #d4d4d4">${pkg.hsv}</strong></div>
+            <div>FPS: <strong style="color: #10b981">${(Math.random() * 1.0 + 49.0).toFixed(1)}</strong></div>
+            <div>FRAME: <strong id="cv-frame-counter">#${frameCount}</strong></div>
+          `;
+        }
+      }
+
+      setInterval(() => {
+        frameCount++;
+        const counterEl = document.getElementById('cv-frame-counter');
+        if (counterEl) counterEl.textContent = `#${String(frameCount).padStart(5, '0')}`;
+      }, 33);
+
+      setInterval(updateCVFeed, 2000);
+      updateCVFeed();
+    })();
+
+    (function () {
+      const pill = document.getElementById('nav-hover-pill');
+      const items = document.querySelectorAll('.nav-links > li > a');
+      if (!pill) return;
+
+      items.forEach(link => {
+        link.addEventListener('mouseenter', () => {
+          const li = link.parentElement;
+          const ulRect = li.closest('ul').getBoundingClientRect();
+          const liRect = li.getBoundingClientRect();
+          pill.style.cssText = `opacity:1; width:${liRect.width}px; transform:translateX(${liRect.left - ulRect.left}px);`;
+        });
+      });
+
+      document.querySelector('.nav-links')?.addEventListener('mouseleave', () => {
+        pill.style.opacity = '0';
+      });
+    })();
+
+    document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        const filter = this.dataset.filter;
+        document.querySelectorAll('.gallery-item').forEach(item => {
+          const match = filter === 'all' ||
+                        item.dataset.category === filter ||
+                        item.dataset.type === filter;
+
+          if (match) {
+            item.style.display = '';
+            void item.offsetWidth;
+            item.classList.add('visible');
+          } else {
+            item.classList.remove('visible');
+            setTimeout(() => {
+              if (!item.classList.contains('visible')) {
+                item.style.display = 'none';
+              }
+            }, 500);
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('.gallery-item[data-type="video"]').forEach(item => {
+      const video = item.querySelector('video');
+      if (!video) return;
+
+      item.addEventListener('mouseenter', () => {
+        video.play().catch(e => console.log('Autoplay blocked:', e));
+      });
+
+      item.addEventListener('mouseleave', () => {
+        video.pause();
+        video.currentTime = 0;
+      });
+    });
+
+    (function () {
+      const lightbox = document.getElementById('j-lightbox');
+      const lbClose = document.getElementById('j-lightbox-close');
+      const lbPrev = document.getElementById('j-lightbox-prev');
+      const lbNext = document.getElementById('j-lightbox-next');
+      const lbImg = document.getElementById('j-lightbox-img');
+      const lbVideo = document.getElementById('j-lightbox-video');
+      const lbTitle = document.getElementById('j-lightbox-title');
+      const lbDesc = document.getElementById('j-lightbox-desc');
+
+      if (!lightbox || !lbClose || !lbPrev || !lbNext) return;
+
+      let activeItems = [];
+      let currentIndex = -1;
+
+      function getActiveItems() {
+        return Array.from(document.querySelectorAll('.gallery-item')).filter(item => {
+          return item.style.display !== 'none' && item.classList.contains('visible');
+        });
+      }
+
+      function openLightbox(index) {
+        activeItems = getActiveItems();
+        currentIndex = index;
+        updateLightboxContent();
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        lbVideo.pause();
+        lbVideo.src = '';
+        lbImg.src = '';
+      }
+
+      function updateLightboxContent() {
+        if (currentIndex < 0 || currentIndex >= activeItems.length) return;
+        const item = activeItems[currentIndex];
+        const type = item.dataset.type;
+        const title = item.querySelector('h3').textContent;
+        const desc = item.querySelector('p').textContent;
+
+        lbTitle.textContent = title;
+        lbDesc.textContent = desc;
+
+        lbImg.style.display = 'none';
+        lbVideo.style.display = 'none';
+        lbVideo.pause();
+
+        if (type === 'image') {
+          const img = item.querySelector('img');
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbImg.style.display = 'block';
+        } else if (type === 'video') {
+          const video = item.querySelector('video');
+          lbVideo.src = video.src;
+          lbVideo.style.display = 'block';
+          lbVideo.play().catch(e => console.log('Lightbox video play failed:', e));
+        }
+      }
+
+      function showNext() {
+        if (activeItems.length <= 1) return;
+        currentIndex = (currentIndex + 1) % activeItems.length;
+        updateLightboxContent();
+      }
+
+      function showPrev() {
+        if (activeItems.length <= 1) return;
+        currentIndex = (currentIndex - 1 + activeItems.length) % activeItems.length;
+        updateLightboxContent();
+      }
+
+      document.querySelector('.gallery-grid').addEventListener('click', e => {
+        const item = e.target.closest('.gallery-item');
+        if (!item) return;
+
+        activeItems = getActiveItems();
+        const index = activeItems.indexOf(item);
+        if (index !== -1) {
+          openLightbox(index);
+        }
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbNext.addEventListener('click', e => { e.stopPropagation(); showNext(); });
+      lbPrev.addEventListener('click', e => { e.stopPropagation(); showPrev(); });
+
+      lightbox.addEventListener('click', e => {
+        if (e.target === lightbox || e.target.classList.contains('j-lightbox-content')) {
+          closeLightbox();
+        }
+      });
+
+      window.addEventListener('keydown', e => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'ArrowLeft') showPrev();
+      });
+    })();
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+  <div class="j-lightbox" id="j-lightbox" role="dialog" aria-hidden="true" aria-label="Media Lightbox">
+    <button class="j-lightbox-close" id="j-lightbox-close" aria-label="Close lightbox">&times;</button>
+    <button class="j-lightbox-prev" id="j-lightbox-prev" aria-label="Previous slide">&#10094;</button>
+    <button class="j-lightbox-next" id="j-lightbox-next" aria-label="Next slide">&#10095;</button>
+    <div class="j-lightbox-content">
+      <img id="j-lightbox-img" src="" alt="" style="display: none;">
+      <video id="j-lightbox-video" src="" loop controls style="display: none;"></video>
+      <div class="j-lightbox-caption" id="j-lightbox-caption">
+        <h3 id="j-lightbox-title">Slide Title</h3>
+        <p id="j-lightbox-desc">Slide Description</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-controls" id="side-controls">
+    <div class="side-ctrl-item side-theme-toggle" id="theme-toggle" title="Toggle dark / light mode" aria-label="Toggle theme">
+      <div class="side-ctrl-track">
+        <div class="side-ctrl-thumb" id="theme-thumb">
+          <i class="fa-solid fa-sun" id="theme-icon"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js?v=4"></script>
+
+</body>
+
+</html>

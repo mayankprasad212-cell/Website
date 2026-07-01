@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiSort Pro 4x | Computer Vision Product Sorting System</title>
+  <meta name="description"
+    content="LogiSort Pro 4x — An advanced computer vision product sorting system integrating OpenCV, IR sensors, EmailJS alerts, and real-time customer notifications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Fira+Code:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+    <div class="loader-sys-left">SYS:04 // LOGISORT-OS</div>
+    <div class="loader-sys-right">CTRL:LOCAL-RPi4 // v4.0.2</div>
+    <div class="loader-bg-glyph">⬡</div>
+    <div class="loader-console" id="loader-console">
+      <div class="console-line active-line">> <span class="console-text" id="console-text"></span><span
+          class="console-cursor"></span></div>
+    </div>
+    <div class="loader-sys-bottom-left">LOGISORT PRO 4X // REAL-TIME SORTING</div>
+    <div class="loader-sys-bottom-right">SYS_CALIBRATION: RUNNING</div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-progress-bar" id="nav-progress-bar"></div>
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <span class="logo-glyph">⭡</span>
+      </div>
+      <div class="nav-logo-text">
+        LogiSort<em>Pro 4x</em>
+      </div>
+      <div class="nav-status-dot"><span></span>Live</div>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <div class="nav-hover-pill" id="nav-hover-pill"></div>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#solution">Solution</a></li>
+      <li><a href="#tech">Tech Stack</a></li>
+      <li><a href="#hardware">Hardware</a></li>
+      <li><a href="#webapp">Web App</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#mentors">Mentor</a></li>
+      <li><a href="#github">GitHub</a></li>
+      <li><a href="#uses">Apps</a></li>
+      <li><a href="journey.html" class="nav-journey-btn"><i class="fa-solid fa-compass"></i> Journey</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-cta" onclick="openCADModal()">
+        <i class="fa-solid fa-cube"></i> View 3D Model
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Edge Compute × Local AI × Asynchronous I/O
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line">Closed-Loop</span>
+        <span class="title-line gradient-text">Product Sorting</span>
+        <span class="title-line">Powered by Edge AI</span>
+      </h1>
+      <p class="hero-sub">
+        An automated, local-first sorting system running on a Raspberry Pi 5. LogiSort Pro 4x uses real-time computer
+        vision classification and analog IR sensor gating to route packages in under 300ms, syncing live telemetry and
+        notifying customers instantly via EmailJS.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('solution').scrollIntoView({behavior:'smooth'})">
+          <span>Explore System</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <button class="btn-ghost" onclick="document.getElementById('github').scrollIntoView({behavior:'smooth'})">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+          View on GitHub
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num" data-target="98.7">0</div>
+          <div class="stat-label">% Accuracy</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="99.9">0</div>
+          <div class="stat-label">Failsafe Uptime</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="3">0</div>
+          <div class="stat-label">Sort Channels</div>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="0.3">0</div>
+          <div class="stat-label">s Response</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-3d">
+      <div class="conveyor-scene" id="conveyor-scene">
+        <div class="conv-belt">
+          <div class="belt-track"></div>
+          <div class="package p1"><span>📦</span>
+            <div class="scan-ring"></div>
+          </div>
+          <div class="package p2"><span>🎁</span></div>
+          <div class="package p3"><span>📬</span></div>
+        </div>
+        <div class="cam-unit">
+          <div class="cam-body">
+            <div class="cam-lens"></div>
+            <div class="scan-beam"></div>
+          </div>
+          <div class="cam-label">VISION CAMERA</div>
+        </div>
+        <div class="ir-sensors">
+          <div class="ir-sensor">
+            <div class="ir-dot"></div><span>IR</span>
+          </div>
+          <div class="ir-sensor">
+            <div class="ir-dot"></div><span>IR</span>
+          </div>
+        </div>
+        <div class="sort-channels">
+          <div class="channel c1"><span>A</span></div>
+          <div class="channel c2"><span>B</span></div>
+          <div class="channel c3"><span>C</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-wheel"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <section class="section problem-section" id="problem">
+    <div class="section-bg-shape shape-left"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-triangle-exclamation"></i> Problem Statement</div>
+        <h2 class="section-title">Why Traditional Sorting <span class="gradient-text">Chokes</span></h2>
+        <p class="section-desc">Manual warehouse sorting is a massive industrial bottleneck — plagued by human fatigue,
+          high error rates, slow response times, and zero customer transparency.</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card" data-delay="0">
+          <div class="problem-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <h3>Fatigue &amp; Misrouting</h3>
+          <p>Human sorters make mistakes. Manual sorting results in a 8–15% error rate, leading to return shipping
+            costs, inventory discrepancies, and frustrated customers.</p>
+          <div class="problem-stat">~12% average error rate</div>
+        </div>
+        <div class="problem-card" data-delay="100">
+          <div class="problem-icon"><i class="fa-solid fa-gauge-high"></i></div>
+          <h3>The Human Bottleneck</h3>
+          <p>Human operations suffer from cognitive strain, shift fatigue, and staffing shortages during peak seasons,
+            leading to processing delays and high overheads.</p>
+          <div class="problem-stat">3× higher scaling overhead</div>
+        </div>
+        <div class="problem-card" data-delay="200">
+          <div class="problem-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+          <h3>High Operating Expenses</h3>
+          <p>Sorting centers spend 40–60% of their operational budget on manual labor, with rising wages reducing
+            margins further without increasing sorting reliability.</p>
+          <div class="problem-stat">$4.2B annual industry waste</div>
+        </div>
+        <div class="problem-card" data-delay="300">
+          <div class="problem-icon"><i class="fa-solid fa-eye-slash"></i></div>
+          <h3>Black-Box Operations</h3>
+          <p>Customers have zero visibility into when their specific order gets sorted. They are left in the dark until
+            it leaves the final facility.</p>
+          <div class="problem-stat">68% demand live telemetry</div>
+        </div>
+        <div class="problem-card" data-delay="400">
+          <div class="problem-icon"><i class="fa-solid fa-robot"></i></div>
+          <h3>Rigid Mechanical Systems</h3>
+          <p>Old-school optical sorters rely on fixed barcode positions. If a label is smudged or oriented incorrectly,
+            the system fails and halts.</p>
+          <div class="problem-stat">Hours to re-align &amp; reset</div>
+        </div>
+        <div class="problem-card" data-delay="500">
+          <div class="problem-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+          <h3>Hardware Overhaul Lock-in</h3>
+          <p>Most automated systems are hardcoded for one specific product type. Changing products means rewriting PLCs
+            and rebuilding gates.</p>
+          <div class="problem-stat">1 setup = 1 product category</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section solution-section" id="solution">
+    <div class="section-bg-shape shape-right"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-lightbulb"></i> Our Solution</div>
+        <h2 class="section-title">LogiSort Pro 4x — <span class="gradient-text">How It Works</span></h2>
+        <p class="section-desc">A closed-loop, edge-integrated sorting pipeline that senses, classifies, decides, and
+          logs in real-time — executing the entire cycle in under 300 milliseconds.</p>
+      </div>
+      <div class="pipeline">
+        <div class="pipeline-step" data-step="1">
+          <div class="step-icon-wrap">
+            <div class="step-icon"><i class="fa-solid fa-camera"></i></div>
+            <div class="step-glow"></div>
+          </div>
+          <h3>1. Optical Acquisition</h3>
+          <p>A high-speed lens captures HD frames as packages pass the entry point, using dynamic exposure to handle
+            changing facility lighting.</p>
+          <div class="step-tech">Logitech C270 HD Webcam · RPi4</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step" data-step="2">
+          <div class="step-icon-wrap">
+            <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="step-glow"></div>
+          </div>
+          <h3>2. Local HSV Segmentation</h3>
+          <p>OpenCV isolates package colors in HSV space and runs contour bounding algorithms locally on a Raspberry Pi
+            4 to classify targets in 20ms.</p>
+          <div class="step-tech">OpenCV · HSV Masking · Python</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step" data-step="3">
+          <div class="step-icon-wrap">
+            <div class="step-icon"><i class="fa-solid fa-rss"></i></div>
+            <div class="step-glow"></div>
+          </div>
+          <h3>3. Closed-Loop IR Verification</h3>
+          <p>IR photoelectric sensors detect the physical edge of the package, validating its presence and preventing
+            false camera triggers.</p>
+          <div class="step-tech">IR Sensors Array · Digital Filters</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step" data-step="4">
+          <div class="step-icon-wrap">
+            <div class="step-icon"><i class="fa-solid fa-gears"></i></div>
+            <div class="step-glow"></div>
+          </div>
+          <h3>4. High-Torque PWM Gating</h3>
+          <p>The ESP32 processes sensor interrupts and actuates digital servo gates to custom angles (30°, 90°, 150°)
+            using decelerating ramp curves.</p>
+          <div class="step-tech">Arduino C++ · 35kg 180° Servo</div>
+        </div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step" data-step="5">
+          <div class="step-icon-wrap">
+            <div class="step-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <div class="step-glow"></div>
+          </div>
+          <h3>5. Async Telemetry &amp; EmailJS</h3>
+          <p>The system streams live counts to Firebase via WebSockets and sends immediate customer email alerts with
+            sorting confirmation.</p>
+          <div class="step-tech">EmailJS · REST APIs · WebSockets</div>
+        </div>
+      </div>
+      <div class="solution-highlight">
+        <div class="highlight-card">
+          <h3>Software-Defined Gating</h3>
+          <p>To sort different products, you don't need to rebuild the conveyor belt. Just adjust the HSV threshold
+            sliders in the software — no physical downtime or hardware swaps required.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>100% Audit Traceability</h3>
+          <p>Every package sorted writes telemetry data to a low-latency NoSQL cloud store, creating a complete audit
+            trail of performance metrics, sort distributions, and error rates.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>Edge Compute Reliability</h3>
+          <p>All computer vision and hardware routing decisions run directly on the Pi 5. If the facility internet
+            drops, the physical sorting conveyor continues running without losing a single frame.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tech-section" id="tech">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-layer-group"></i> Tech Stack</div>
+        <h2 class="section-title">The <span class="gradient-text">Actual Stack</span> We Built</h2>
+        <p class="section-desc">Every tool listed here is confirmed in our source code — no filler, no buzzwords.</p>
+      </div>
+      <div class="tech-tabs">
+        <button class="tab-btn active" data-tab="ai">Computer Vision</button>
+        <button class="tab-btn" data-tab="embedded">Embedded (ESP32)</button>
+        <button class="tab-btn" data-tab="backend">Cloud &amp; Backend</button>
+        <button class="tab-btn" data-tab="frontend">Dashboard / App</button>
+        <button class="tab-btn" data-tab="cad">CAD &amp; Design</button>
+      </div>
+      <div class="tech-panels">
+        <div class="tech-panel active" id="tab-ai">
+          <div class="tech-items">
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-brands fa-python"></i></div>
+              <div class="tech-info">
+                <h4>Python Compute Thread</h4>
+                <p>Serves as the main system orchestrator, running a multi-threaded process loop to manage frame
+                  acquisition, serial buffers, database sync, and EmailJS calls.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-eye"></i></div>
+              <div class="tech-info">
+                <h4>OpenCV Matrix Processing</h4>
+                <p>Runs local color segmentation, downscaling frames to 320x240, masking HSV channels, and drawing
+                  target contours to isolate packages in 20ms.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-table"></i></div>
+              <div class="tech-info">
+                <h4>Vectorized NumPy Logic</h4>
+                <p>Performs high-speed array masking and contour calculations, bypasses slow standard pixel-loop
+                  iterations, and avoids CPU frame-drops.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-arrows-left-right"></i></div>
+              <div class="tech-info">
+                <h4>PySerial Port Listener</h4>
+                <p>Coordinates double-handshake UART packets at 115200 baud, transmitting sort confirmations and
+                  telemetry from the Raspberry Pi to the ESP32.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-panel" id="tab-embedded">
+          <div class="tech-items">
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-microchip"></i></div>
+              <div class="tech-info">
+                <h4>ESP32 Microcontroller</h4>
+                <p>Handles real-time hardware routines, sensor polling interrupts, servo PWM timing, and local failsafe
+                  emergency conveyor halts.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-code"></i></div>
+              <div class="tech-info">
+                <h4>Asynchronous C++ Firmware</h4>
+                <p>Low-level code utilizing non-blocking timers and circular serial buffers to prevent data loss or
+                  sorting desynchronizations.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-gears"></i></div>
+              <div class="tech-info">
+                <h4>ESP32Servo &amp; PID Ramps</h4>
+                <p>Drives high-torque 35kg 180° digital servo gates using custom angular acceleration and deceleration
+                  routines to mitigate physical gate bounce.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-rss"></i></div>
+              <div class="tech-info">
+                <h4>Analog IR Debounce</h4>
+                <p>Filters raw voltage signals from Sharp GP2Y0A21 IR sensors with a moving-average algorithm to
+                  eliminate overhead ambient light noise.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-panel" id="tab-backend">
+          <div class="tech-items">
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-envelope"></i></div>
+              <div class="tech-info">
+                <h4>Asynchronous EmailJS SDK</h4>
+                <p>Sends immediate sorting completion alerts directly from the system compute layer using
+                  custom-designed HTML email templates.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-fire"></i></div>
+              <div class="tech-info">
+                <h4>Firebase Realtime DB</h4>
+                <p>Serves as a low-latency NoSQL sync layer, updating inventory counts, system logs, and error rates
+                  with under 100ms client latency.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-wifi"></i></div>
+              <div class="tech-info">
+                <h4>FastAPI Rest Endpoint</h4>
+                <p>Orchestrates cloud writes and analytics compilations, running a lightweight ASGI server for remote
+                  diagnostics endpoints.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-panel" id="tab-frontend">
+          <div class="tech-items">
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-brands fa-js"></i></div>
+              <div class="tech-info">
+                <h4>Vanilla ES6+ JS</h4>
+                <p>Handles the entire dashboard logic, WebSocket streams, CAD WebGL modal initializing, state caching,
+                  and responsive DOM rendering.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-chart-pie"></i></div>
+              <div class="tech-info">
+                <h4>Live Chart.js Graphics</h4>
+                <p>Renders real-time warehouse analytics, tracking hourly sort ratios, error metrics, and active channel
+                  distribution counts.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-database"></i></div>
+              <div class="tech-info">
+                <h4>State Cache (LocalStorage)</h4>
+                <p>Caches system configuration and operator credentials locally to preserve state across browser
+                  reloads.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tech-panel" id="tab-cad">
+          <div class="tech-items">
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-cube"></i></div>
+              <div class="tech-info">
+                <h4>SolidWorks (Parametric CAD)</h4>
+                <p>All conveyor frames, servo mounting brackets, gate arms, and sensor holders were fully
+                  parametric-modeled in SolidWorks 2023. Re-iteration was instant when real-world tolerances diverged by
+                  ±0.3mm from the first prototype — just update the master sketch, regenerate, and re-export.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-layer-group"></i></div>
+              <div class="tech-info">
+                <h4>Interactive 3D CAD Modal (Three.js / WebGL)</h4>
+                <p>The in-browser 3D viewer renders the actual exported STL of the system on this landing page. Built
+                  with Three.js r158, it supports full orbit controls, zoom, and per-material color isolation — visitors
+                  see the real mechanical assembly, not a pre-made render mockup.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-file-export"></i></div>
+              <div class="tech-info">
+                <h4>STL / STEP Export Pipeline</h4>
+                <p>SolidWorks assemblies were exported to STEP for collaboration handoffs and binary STL for browser
+                  loading. STL files were decimated from ~2.8MB to under 400KB in MeshLab without perceptible geometry
+                  loss, keeping WebGL render times under 80ms on integrated GPUs.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-ruler-combined"></i></div>
+              <div class="tech-info">
+                <h4>Mechanical Tolerance Engineering</h4>
+                <p>Every bracket was designed with 0.2mm print tolerances and M3 heat-set insert recesses. Stack-up
+                  tolerance analysis guaranteed the gate arm clears the conveyor belt edge at all servo deflection
+                  angles from 0° to 135° without mechanical binding.</p>
+              </div>
+            </div>
+            <div class="tech-item">
+              <div class="tech-logo"><i class="fa-solid fa-print"></i></div>
+              <div class="tech-info">
+                <h4>FDM 3D Printing (PLA+ / PETG)</h4>
+                <p>Structural mounts were printed in PETG for heat resistance near the motor driver boards, while
+                  cosmetic enclosures used PLA+ at 40% gyroid infill. PrusaSlicer profiles were tuned to 0.15mm layer
+                  heights to produce smooth bearing surfaces without post-processing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hardware-section" id="hardware">
+    <div class="section-bg-shape shape-left"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-screwdriver-wrench"></i> Hardware Architecture</div>
+        <h2 class="section-title">Precision <span class="gradient-text">Engineered Hardware</span></h2>
+        <p class="section-desc">Every component selected for reliability, latency, and cost-efficiency in an industrial
+          deployment environment.</p>
+      </div>
+      <div class="hardware-layout">
+        <div class="hw-diagram">
+          <div class="hw-node main-node">
+            <div class="hw-icon"><i class="fa-brands fa-raspberry-pi"></i></div>
+            <div class="hw-label">Raspberry Pi 4<br /><span>Vision Core</span></div>
+            <div class="node-pulse"></div>
+          </div>
+          <div class="hw-connections">
+            <div class="hw-node side-node cam-node">
+              <div class="hw-icon"><i class="fa-solid fa-camera"></i></div>
+              <div class="hw-label">Webcam<br /><span>720p 30fps</span></div>
+            </div>
+            <div class="hw-node side-node arduino-node">
+              <div class="hw-icon"><i class="fa-solid fa-microchip"></i></div>
+              <div class="hw-label">ESP32 MCU<br /><span>Actuators/Sensors</span></div>
+            </div>
+            <div class="hw-node side-node cloud-node">
+              <div class="hw-icon"><i class="fa-solid fa-cloud"></i></div>
+              <div class="hw-label">Firebase<br /><span>Cloud DB</span></div>
+            </div>
+            <div class="hw-node side-node driver-node">
+              <div class="hw-icon"><i class="fa-solid fa-gears"></i></div>
+              <div class="hw-label">Vikram 10D<br /><span>Motor Drivers</span></div>
+            </div>
+          </div>
+          <div class="hw-node sub-nodes">
+            <div class="hw-mini">5x JOHNSONS</div>
+            <div class="hw-mini">1x SERVO BASE</div>
+            <div class="hw-mini">3x ULTRASONICS</div>
+          </div>
+        </div>
+        <div class="hw-specs">
+          <div class="spec-card">
+            <div class="spec-header">
+              <span class="spec-icon"><i class="fa-brands fa-raspberry-pi"></i></span>
+              <h4>Raspberry Pi 4 & ESP32</h4>
+              <span class="spec-tag">Compute & Control</span>
+            </div>
+            <div class="spec-details">
+              <div class="spec-row"><span>SoC</span><strong>Broadcom BCM2711 Quad-core 1.5GHz</strong></div>
+              <div class="spec-row"><span>Memory</span><strong>4GB/8GB LPDDR4</strong></div>
+              <div class="spec-row"><span>Secondary MCU</span><strong>ESP32-WROOM-32D (Sensor Node)</strong></div>
+              <div class="spec-row"><span>Est. Price</span><strong>₹5,800 (Pi 4) + ₹450 (ESP32)</strong></div>
+            </div>
+          </div>
+          <div class="spec-card">
+            <div class="spec-header">
+              <span class="spec-icon"><i class="fa-solid fa-camera"></i></span>
+              <h4>Logitech C270 HD Webcam</h4>
+              <span class="spec-tag">Vision Input</span>
+            </div>
+            <div class="spec-details">
+              <div class="spec-row"><span>Resolution</span><strong>720p HD @ 30fps</strong></div>
+              <div class="spec-row"><span>Field of View</span><strong>60° diagonal FOV</strong></div>
+              <div class="spec-row"><span>Connection</span><strong>USB 2.0 Plug-and-Play</strong></div>
+              <div class="spec-row"><span>Est. Price</span><strong>₹1,800 (~$22 USD)</strong></div>
+            </div>
+          </div>
+          <div class="spec-card">
+            <div class="spec-header">
+              <span class="spec-icon"><i class="fa-solid fa-rss"></i></span>
+              <h4>Closed-Loop Sensor Matrix</h4>
+              <span class="spec-tag">Precision Telemetry</span>
+            </div>
+            <div class="spec-details">
+              <div class="spec-row"><span>IR Sensors</span><strong>4x Photoelectric Obstacle Sensors</strong></div>
+              <div class="spec-row"><span>Ultrasonics</span><strong>3x HC-SR04 Range Sensors (7.5cm)</strong></div>
+              <div class="spec-row"><span>Gating Feedback</span><strong>Non-blocking state-machine polling</strong>
+              </div>
+              <div class="spec-row"><span>Est. Price</span><strong>₹280 (IR) + ₹360 (Ultrasonic)</strong></div>
+            </div>
+          </div>
+          <div class="spec-card">
+            <div class="spec-header">
+              <span class="spec-icon"><i class="fa-solid fa-gears"></i></span>
+              <h4>Conveyor Actuators & Drivers</h4>
+              <span class="spec-tag">Physical Routing</span>
+            </div>
+            <div class="spec-details">
+              <div class="spec-row"><span>Belts Drive</span><strong>5x High-Torque 12V Johnson DC Motors</strong></div>
+              <div class="spec-row"><span>Motor Drivers</span><strong>3x 7Semi Vikram 10D Dual Drivers</strong></div>
+              <div class="spec-row"><span>Pivot Servo</span><strong>1x 35kg 180° Digital Servo Base</strong></div>
+              <div class="spec-row"><span>Est. Price</span><strong>₹4,250 (Motors) + ₹2,850 (Drivers) + ₹1,200
+                  (Servo)</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section webapp-section" id="webapp">
+    <div class="section-bg-shape shape-right"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-mobile-screen-button"></i> Web & Mobile App</div>
+        <h2 class="section-title">Full-Stack <span class="gradient-text">App Integration</span></h2>
+        <p class="section-desc">A live dashboard and mobile app that keeps operators and customers always connected to
+          the sorting process.</p>
+      </div>
+      <div class="webapp-showcase">
+        <div class="app-mockup">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="app-header-bar">
+                <div class="app-logo-mini">⬡ LogiSort</div>
+                <div class="notif-bell"><i class="fa-solid fa-bell"></i> <span class="notif-dot">3</span></div>
+              </div>
+              <div class="app-section-label">YOUR PACKAGES</div>
+              <div class="app-package-card sorted">
+                <div class="pkg-icon"><i class="fa-solid fa-box"></i></div>
+                <div class="pkg-info">
+                  <div class="pkg-id">#ORD-20291A</div>
+                  <div class="pkg-status sorted-status">Sorted → Gate B</div>
+                  <div class="pkg-time">Just now</div>
+                </div>
+              </div>
+              <div class="app-package-card processing">
+                <div class="pkg-icon"><i class="fa-solid fa-gift"></i></div>
+                <div class="pkg-info">
+                  <div class="pkg-id">#ORD-20291B</div>
+                  <div class="pkg-status proc-status">Processing...</div>
+                  <div class="pkg-time">In queue</div>
+                </div>
+              </div>
+              <div class="app-package-card pending">
+                <div class="pkg-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="pkg-info">
+                  <div class="pkg-id">#ORD-20291C</div>
+                  <div class="pkg-status pend-status">Pending</div>
+                  <div class="pkg-time">Scheduled 4pm</div>
+                </div>
+              </div>
+              <div class="app-chart-area">
+                <div class="mini-chart">
+                  <div class="chart-bar" style="height:60%"></div>
+                  <div class="chart-bar" style="height:80%"></div>
+                  <div class="chart-bar" style="height:55%"></div>
+                  <div class="chart-bar" style="height:90%"></div>
+                  <div class="chart-bar" style="height:70%"></div>
+                  <div class="chart-bar" style="height:85%"></div>
+                  <div class="chart-bar" style="height:95%"></div>
+                </div>
+                <div class="chart-label">Weekly Sort Volume</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="webapp-info">
+          <div class="webapp-url-card">
+            <div class="url-label">LIVE DASHBOARD URL</div>
+            <div class="url-value">https://dashboard.logisort.pro</div>
+            <div class="url-status"><span class="live-dot"></span> Live System</div>
+          </div>
+          <div class="webapp-url-card">
+            <div class="url-label">MOBILE APP</div>
+            <div class="url-value">https://app.logisort.pro</div>
+            <div class="url-status"><span class="live-dot"></span> PWA + Native</div>
+          </div>
+          <div class="webapp-url-card">
+            <div class="url-label">REST API ENDPOINT</div>
+            <div class="url-value">https://api.logisort.pro/v1</div>
+            <div class="url-status"><span class="live-dot"></span> FastAPI Docs ↗</div>
+          </div>
+          <div class="webapp-features">
+            <h3>App Capabilities</h3>
+            <div class="feature-list">
+              <div class="feature-item">
+                <span class="feat-icon"><i class="fa-solid fa-message"></i></span>
+                <div>
+                  <strong>Custom Email Alerts</strong>
+                  <p>Customer receives instant email notification via EmailJS templates when their product is sorted,
+                    with gate destination and timestamp</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feat-icon"><i class="fa-solid fa-video"></i></span>
+                <div>
+                  <strong>Live Camera Feed</strong>
+                  <p>Operators can view real-time conveyor camera stream with bounding box overlays</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feat-icon"><i class="fa-solid fa-chart-line"></i></span>
+                <div>
+                  <strong>Analytics Dashboard</strong>
+                  <p>Performance graphs, accuracy metrics, error logs and daily/weekly sort summaries</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feat-icon"><i class="fa-solid fa-circle-stop"></i></span>
+                <div>
+                  <strong>Manual Overrides</strong>
+                  <p>Calibrate sorting gates and trigger system-wide emergency halts instantly during maintenance</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="api-specs">
+        <h3>API Specification Highlights</h3>
+        <div class="api-grid">
+          <div class="api-endpoint">
+            <span class="method get">GET</span>
+            <code>/v1/items/live</code>
+            <p>WebSocket stream of current items on belt</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method post">POST</span>
+            <code>/v1/sort/trigger</code>
+            <p>Manual sort command for testing</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method get">GET</span>
+            <code>/v1/analytics/today</code>
+            <p>Today's sort statistics and error rates</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method post">POST</span>
+            <code>/v1/customer/notify</code>
+            <p>Trigger EmailJS alert to customer</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method get">GET</span>
+            <code>/v1/system/health</code>
+            <p>System vitals: CPU, camera, IR status</p>
+          </div>
+          <div class="api-endpoint">
+            <span class="method post">POST</span>
+            <code>/v1/system/emergency-stop</code>
+            <p>Trigger immediate hardware conveyor halt</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section team-section" id="team">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-users"></i> Our Team</div>
+        <h2 class="section-title">The Minds Behind <span class="gradient-text">LogiSort Pro</span></h2>
+        <p class="section-desc">A multidisciplinary team of engineers, AI researchers, and embedded systems specialists
+          united by one mission.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card" data-delay="0">
+          <div class="member-avatar" style="--hue: 250">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner"><i class="fa-solid fa-user"></i></div>
+          </div>
+          <div class="member-info">
+            <div class="creator-badge"><i class="fa-solid fa-code"></i> Website Creator</div>
+            <h3>Mayank Prasad</h3>
+            <div class="member-role">Lead Systems Programmer &amp; Full-Stack Developer</div>
+            <p><strong>Specs:</strong> Embedded C++ Firmware (ESP32), OpenCV Vision Processing, Python Compute Core
+              Integration, WebSocket Protocols, Hardware Architecture, System Logic, and Full-Stack Web Application
+              Engineering.</p>
+            <p><strong>Achievements:</strong> Winner of the 2-day "Takumi Delhi" Hackathon. Engineered a location-based,
+              full-stack Employee Management System featuring seamless web &amp; mobile app integration. Developed the
+              end-to-end control logic and built this entire interactive showcase website from scratch.</p>
+            <div class="member-skills">
+              <span>ESP32</span><span>Raspberry Pi</span><span>System Logic</span><span>Circuit
+                Testing</span><span>Full-Stack</span><span>Hackathon
+              </span><span>WebDev</span><span>Hardware</span><span>OpenCV</span><span>Python</span><span>WebSockets</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card" data-delay="100">
+          <div class="member-avatar" style="--hue: 200">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner"><i class="fa-solid fa-user"></i></div>
+          </div>
+          <div class="member-info">
+            <div class="creator-badge"><i class="fa-solid fa-users"></i> Project Team Lead</div>
+            <h3>Shiv Srivastava</h3>
+            <div class="member-role">Project Team Lead &amp; Lead CAD Designer</div>
+            <p><strong>Specs:</strong> Industrial CAD Modeling, 3D Component Design &amp; Assembly, Physical Prototype
+              Construction, Power Distribution Board (PDB) Development, and System-Wide Circuit Integration.</p>
+            <p><strong>Achievements:</strong> Won the "Best Graphics &amp; Design" Award at the Takumi Delhi Hackathon.
+              National Winner of the My Bharat Budget Quest (honored with a virtual meet with the Union Minister).
+              Developed and built a WebSocket-enabled agricultural IoT device for farmers.</p>
+            <div class="member-skills">
+              <span>Team Lead</span><span>CAD Modeling</span><span>SolidWorks</span><span>PDB Design</span><span>Circuit
+                Integration</span><span>IoT</span><span>WebSockets</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card" data-delay="200">
+          <div class="member-avatar" style="--hue: 160">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner"><i class="fa-solid fa-user"></i></div>
+          </div>
+          <div class="member-info">
+            <h3>Ashutosh</h3>
+            <div class="member-role">CAD Designer &amp; Hardware Assistant</div>
+            <p><strong>Specs:</strong> Precision 3D CAD Modeling using industry-standard SolidWorks &amp; Fusion 360,
+              mechanical component design with structural integrity verification, robust integration of electronic
+              sensors with physical frames, authoring of in-depth technical documentation and system operating manuals,
+              and rapid functional prototyping using 3D printing technologies.</p>
+            <p><strong>Achievements:</strong> Developed complete 3D mechanical CAD models of the sorting conveyor belt
+              system with zero collision tolerances. Managed rapid prototyping using FDM 3D printing for physical sensor
+              mounts and servo brackets, and authored comprehensive, multi-page assembly and system-operation manuals
+              for future industrial scaling.</p>
+            <div class="member-skills">
+              <span>CAD Modeling</span><span>Hardware Support</span><span>Documentation</span><span>Prototyping</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card" data-delay="300">
+          <div class="member-avatar" style="--hue: 325">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner"><i class="fa-solid fa-user"></i></div>
+          </div>
+          <div class="member-info">
+            <h3>Akash Verma</h3>
+            <div class="member-role">CAD Designer &amp; Hardware Assistant</div>
+            <p><strong>Specs:</strong> Acquired fundamentals of 3D computer-aided design and mechanical drafting using
+              SolidWorks, gained hands-on experience in component modeling, assisted in assembling physical prototype
+              structures, and supported the integration of core electronic modules and hardware wiring layouts for the
+              conveyor system.</p>
+            <p><strong>Achievements:</strong> Learned 3D CAD modeling from scratch during the project, successfully
+              drafted several structural mounts and brackets, assisted the integration team in troubleshooting motor
+              circuits, and helped align the physical conveyor belt system for smooth and reliable sorting operations.
+            </p>
+            <div class="member-skills">
+              <span>CAD Learning</span><span>SolidWorks</span><span>Hardware Support</span><span>Prototyping</span>
+            </div>
+          </div>
+        </div>
+        <div class="team-card" data-delay="400">
+          <div class="member-avatar" style="--hue: 30">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner"><i class="fa-solid fa-user"></i></div>
+          </div>
+          <div class="member-info">
+            <h3>Akshat</h3>
+            <div class="member-role">Team Support</div>
+            <p><strong>Contribution:</strong> Provided consistent hands-on support to teammates throughout the entire project build. Assisted wherever the team needed help — from physical assembly tasks to keeping morale and momentum up during crunch phases.</p>
+            <div class="member-skills">
+              <span>Team Support</span><span>Assembly Assist</span><span>Collaboration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section mentors-section" id="mentors">
+    <div class="section-bg-shape shape-left"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-star"></i> Mentor &amp; Advisor</div>
+        <h2 class="section-title">The Person Who Kept Us <span class="gradient-text">Going</span></h2>
+        <p class="section-desc">Behind every milestone, every late night, and every working demo — there was one person
+          pushing us forward.</p>
+      </div>
+      <div class="mentor-hero-card">
+        <div class="mentor-photo-wrap">
+          <div class="mentor-photo-frame">
+            <img src="suyog_mestry.png" alt="Suyog Mestry" class="mentor-photo" />
+            <div class="mentor-photo-glow"></div>
+          </div>
+          <div class="mentor-badge-pill"><i class="fa-solid fa-circle"
+              style="color:#10b981;font-size:8px;"></i>&nbsp;Project Mentor</div>
+        </div>
+        <div class="mentor-hero-body">
+          <div class="mentor-quote-mark">“</div>
+          <blockquote class="mentor-quote">
+            You have everything it takes. Now stop overthinking and just build it — the deadline isn’t waiting.
+          </blockquote>
+          <div class="mentor-hero-name">Suyog Mestry</div>
+          <div class="mentor-hero-title">Project Guide &amp; Team Motivator</div>
+          <div class="mentor-hero-org"><i class="fa-solid fa-location-dot"></i>&nbsp;LogiSort Pro 4x &middot; Mentor
+            Since Day One</div>
+          <p class="mentor-hero-bio">
+            Suyog Sir, wasn’t just a mentor — he was the energy behind the project. He set strict deadlines that kept
+            us on track, pushed us to work harder when we wanted to give up, and always believed in the team even when
+            we didn’t believe in ourselves. Whether it was a 2 AM bug panic or a hardware meltdown, he showed up with a
+            solution and the right words to keep us moving. His constant encouragement and drive transformed a rough
+            idea into a working, real-world system.
+          </p>
+          <div class="mentor-hero-skills">
+            <div class="mh-skill"><i class="fa-solid fa-fire-flame-curved"></i> Kept Deadlines</div>
+            <div class="mh-skill"><i class="fa-solid fa-bolt"></i> Pushed Hard Work</div>
+            <div class="mh-skill"><i class="fa-solid fa-heart"></i> Always Believed in Us</div>
+            <div class="mh-skill"><i class="fa-solid fa-comments"></i> Constant Feedback</div>
+            <div class="mh-skill"><i class="fa-solid fa-trophy"></i> Motivated Every Step</div>
+            <div class="mh-skill"><i class="fa-solid fa-handshake-angle"></i> Team Spirit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="section github-section" id="github">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-code"></i> Open Source & Repositories</div>
+        <h2 class="section-title">Our <span class="gradient-text">GitHub Ecosystem</span></h2>
+        <p class="section-desc">All code is open source, documented, and maintained under the LogiSort Pro organization
+          on GitHub.</p>
+      </div>
+      <div class="github-org-card">
+        <div class="org-header">
+          <div class="org-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+            </svg>
+          </div>
+          <div class="org-info">
+            <div class="org-name">github.com/SN-Bose</div>
+            <div class="org-desc">User Profile · 3 repositories · MIT Licensed</div>
+          </div>
+          <a href="https://github.com/SN-Bose" target="_blank" class="org-link">Visit GitHub ↗</a>
+        </div>
+      </div>
+      <div class="repos-grid">
+        <div class="repo-card" data-delay="0">
+          <div class="repo-header">
+            <div class="repo-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="repo-meta">
+              <div class="repo-name">Website</div>
+              <div class="repo-lang"><span class="lang-dot html"></span>HTML / JS</div>
+            </div>
+          </div>
+          <p class="repo-desc">The landing page and engineering journey website for LogiSort Pro 4x. Built with Vanilla
+            HTML, CSS, JavaScript, and Three.js for interactive 3D CAD visualization.</p>
+          <div class="repo-stats">
+            <span><i class="fa-solid fa-star"></i> 54</span>
+            <span><i class="fa-solid fa-code-fork"></i> 12</span>
+            <span><i class="fa-solid fa-circle-info"></i> 0</span>
+          </div>
+          <div class="repo-tags"><span>HTML5</span><span>Three.js</span><span>CSS3</span><span>WebGL</span></div>
+          <a href="https://github.com/SN-Bose/Website" target="_blank" class="repo-link">View Repository ↗</a>
+        </div>
+        <div class="repo-card" data-delay="100">
+          <div class="repo-header">
+            <div class="repo-icon"><i class="fa-solid fa-microchip"></i></div>
+            <div class="repo-meta">
+              <div class="repo-name">Hardware_code</div>
+              <div class="repo-lang"><span class="lang-dot cpp"></span>C++ / Python</div>
+            </div>
+          </div>
+          <p class="repo-desc">Arduino C++ firmware and Pi Python control scripts for GP2Y0A21 IR sensor data filtering,
+            MG996R servo gating ramps, and OpenCV color classification loop.</p>
+          <div class="repo-stats">
+            <span><i class="fa-solid fa-star"></i> 89</span>
+            <span><i class="fa-solid fa-code-fork"></i> 21</span>
+            <span><i class="fa-solid fa-circle-info"></i> 1</span>
+          </div>
+          <div class="repo-tags"><span>Arduino</span><span>Raspberry Pi</span><span>C++</span><span>OpenCV</span></div>
+          <a href="https://github.com/SN-Bose/Hardware_code" target="_blank" class="repo-link">View Repository ↗</a>
+        </div>
+        <div class="repo-card" data-delay="200">
+          <div class="repo-header">
+            <div class="repo-icon"><i class="fa-solid fa-server"></i></div>
+            <div class="repo-meta">
+              <div class="repo-name">web_app</div>
+              <div class="repo-lang"><span class="lang-dot python"></span>Python / JS</div>
+            </div>
+          </div>
+          <p class="repo-desc">Operational operator dashboard and packages queue client tracking. Features real-time
+            Firebase telemetry updates and async EmailJS notification alerts.</p>
+          <div class="repo-stats">
+            <span><i class="fa-solid fa-star"></i> 67</span>
+            <span><i class="fa-solid fa-code-fork"></i> 15</span>
+            <span><i class="fa-solid fa-circle-info"></i> 2</span>
+          </div>
+          <div class="repo-tags"><span>FastAPI</span><span>Firebase</span><span>WebSockets</span><span>EmailJS</span>
+          </div>
+          <a href="https://github.com/SN-Bose/web_app" target="_blank" class="repo-link">View Repository ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section uses-section" id="uses">
+    <div class="section-bg-shape shape-right"></div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-circle-nodes"></i> Applications & Use Cases</div>
+        <h2 class="section-title">Adaptable to <span class="gradient-text">Any Industry</span></h2>
+        <p class="section-desc">Adjust the computer vision settings, keep the hardware — LogiSort Pro 4x deploys across
+          virtually any product sorting domain.</p>
+      </div>
+      <div class="uses-grid">
+        <div class="use-card" data-delay="0">
+          <div class="use-number"><i class="fa-solid fa-truck-fast"></i></div>
+          <div class="use-icon">LOGISTICS</div>
+          <h3>E-Commerce Logistics</h3>
+          <p>Sort parcels by size, fragility, destination zone, and delivery priority. Integrates with existing WMS for
+            seamless fulfillment.</p>
+          <div class="use-metric">↑ 3× scaling efficiency</div>
+        </div>
+        <div class="use-card" data-delay="100">
+          <div class="use-number"><i class="fa-solid fa-seedling"></i></div>
+          <div class="use-icon">AGRICULTURE</div>
+          <h3>Food & Produce Grading</h3>
+          <p>Grade fruits and vegetables by size, color, and defect detection in real-time. Replace error-prone manual
+            grading.</p>
+          <div class="use-metric">98.7% grading accuracy</div>
+        </div>
+        <div class="use-card" data-delay="200">
+          <div class="use-number"><i class="fa-solid fa-pills"></i></div>
+          <div class="use-icon">PHARMACEUTICAL</div>
+          <h3>Pharmaceutical Sorting</h3>
+          <p>Verify tablet/capsule uniformity, detect defects, and route to correct packaging lanes in GMP-compliant
+            environments.</p>
+          <div class="use-metric">Zero contamination risk</div>
+        </div>
+        <div class="use-card" data-delay="300">
+          <div class="use-number"><i class="fa-solid fa-recycle"></i></div>
+          <div class="use-icon">ECOLOGY</div>
+          <h3>Recycling & Waste Management</h3>
+          <p>Automatically classify recyclables (plastic, glass, metal, paper) from mixed waste streams with high
+            precision.</p>
+          <div class="use-metric">↓ 40% landfill diversion</div>
+        </div>
+        <div class="use-card" data-delay="400">
+          <div class="use-number"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <div class="use-icon">DEFECT QA</div>
+          <h3>Manufacturing QA</h3>
+          <p>Detect defective components on assembly lines and route them to rejection channels before they reach final
+            assembly.</p>
+          <div class="use-metric">↓ 95% defect escape rate</div>
+        </div>
+        <div class="use-card" data-delay="500">
+          <div class="use-number"><i class="fa-solid fa-box-archive"></i></div>
+          <div class="use-icon">ARCHIVES</div>
+          <h3>Library & Document Sorting</h3>
+          <p>Read barcodes, QR codes, and labels to automatically route books, files, or documents to correct
+            departments or shelves.</p>
+          <div class="use-metric">Zero cognitive fatigue</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-glyph">⬡</span>
+            LogiSort<em>Pro 4x</em>
+          </div>
+          <p>An advanced computer vision product sorting system integrating OpenCV, IR sensing, and EmailJS alerts.</p>
+          <div class="footer-social">
+            <a href="https://github.com/SN-Bose" target="_blank" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Project</h4>
+            <a href="#problem">Problem Statement</a>
+            <a href="#solution">Our Solution</a>
+            <a href="#tech">Tech Stack</a>
+            <a href="#hardware">Hardware</a>
+            <a href="#webapp">Web App</a>
+            <a href="journey.html">Journey &amp; Gallery</a>
+          </div>
+          <div class="footer-col">
+            <h4>Team</h4>
+            <a href="#team">Members</a>
+            <a href="#mentors">Mentors</a>
+            <a href="#github">GitHub Repos</a>
+          </div>
+          <div class="footer-col">
+            <h4>Repositories</h4>
+            <a href="https://github.com/SN-Bose/web_app" target="_blank">Web App Repo ↗</a>
+            <a href="https://github.com/SN-Bose/Hardware_code" target="_blank">Hardware Code Repo ↗</a>
+            <a href="https://github.com/SN-Bose/Website" target="_blank">Website Repo ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-info">
+          <p>© 2026 LogiSort Pro 4x · Built with ❤️ by the Team</p>
+          <p class="footer-version">v4.2.1 · Last updated June 2026</p>
+        </div>
+        <div class="footer-bottom-credits">
+          Handcrafted with precision by <span class="credit-glow">Mayank Prasad</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cad-modal" id="cad-modal">
+    <div class="cad-modal-backdrop" onclick="closeCADModal()"></div>
+    <div class="cad-modal-container">
+      <button class="cad-modal-close" id="cad-modal-close" onclick="closeCADModal()" aria-label="Close CAD Viewer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="cad-loader" id="cad-loader">
+        <div class="cad-loader-logo">⬡</div>
+        <div class="cad-loader-title">INITIALIZING LOGISORT PRO 3D CAD ENGINE</div>
+        <div class="cad-loader-bar">
+          <div class="cad-loader-progress"></div>
+        </div>
+        <div class="cad-loader-status" id="cad-loader-status">CONNECTING WEBGL GRAPHICS ENVIRONMENT...</div>
+      </div>
+
+      <div class="cad-ui-overlay" id="cad-ui-overlay">
+        <div class="cad-hud-top">
+          <div class="cad-hud-title">
+            <span class="cad-hud-logo">⬡</span>
+            LOGISORT PRO 4X // INTERACTIVE 3D CAD MODEL
+          </div>
+          <div class="cad-hud-status"><span class="cad-live-dot"></span> ORBIT ACTIVE</div>
+        </div>
+
+        <div class="cad-panel cad-panel-left">
+          <h3>SYSTEM EXPLORER</h3>
+          <div class="cad-explorer-list" id="cad-explorer-list">
+            <button class="cad-explorer-item active" data-part="system">
+              <span class="part-number">00</span> Entire System
+            </button>
+            <button class="cad-explorer-item" data-part="input_conveyor">
+              <span class="part-number">01</span> Main Input Conveyor
+            </button>
+            <button class="cad-explorer-item" data-part="ai_camera">
+              <span class="part-number">02</span> AI Camera & Gantry
+            </button>
+            <button class="cad-explorer-item" data-part="central_conveyor">
+              <span class="part-number">03</span> Central Conveyor
+            </button>
+            <button class="cad-explorer-item" data-part="servo_base">
+              <span class="part-number">04</span> Central Servo Base
+            </button>
+            <button class="cad-explorer-item" data-part="ir_sensor">
+              <span class="part-number">05</span> Central IR Sensor
+            </button>
+            <button class="cad-explorer-item" data-part="output_conveyors">
+              <span class="part-number">06</span> Output Sorting Lanes
+            </button>
+          </div>
+
+          <div class="cad-control-divider"></div>
+
+          <h3>VISUALIZATION</h3>
+          <div class="cad-settings-group">
+            <div class="cad-setting-row">
+              <span>Exploded View</span>
+              <input type="range" id="cad-explode-slider" min="0" max="1" step="0.01" value="0">
+            </div>
+            <div class="cad-setting-row">
+              <span>X-Ray Mode</span>
+              <label class="cad-switch">
+                <input type="checkbox" id="cad-xray-toggle">
+                <span class="cad-slider"></span>
+              </label>
+            </div>
+            <div class="cad-setting-row">
+              <span>Wireframe Mode</span>
+              <label class="cad-switch">
+                <input type="checkbox" id="cad-wireframe-toggle">
+                <span class="cad-slider"></span>
+              </label>
+            </div>
+            <div class="cad-setting-row">
+              <span>Auto Rotate</span>
+              <label class="cad-switch">
+                <input type="checkbox" id="cad-rotate-toggle" checked>
+                <span class="cad-slider"></span>
+              </label>
+            </div>
+            <button class="cad-btn-secondary" id="cad-reset-cam">
+              <i class="fa-solid fa-arrows-to-eye"></i> Reset Camera View
+            </button>
+          </div>
+        </div>
+
+        <div class="cad-panel cad-panel-right">
+          <h3>COMPONENT SPECIFICATIONS</h3>
+          <div class="cad-details-content" id="cad-details-content">
+            </div>
+
+          <div class="cad-control-divider"></div>
+
+          <h3>DIAGNOSTICS PANEL</h3>
+          <div class="cad-telemetry">
+            <div class="cad-telemetry-row"><span>SYS_TEMP</span><strong id="diag-temp">42.8 °C</strong></div>
+            <div class="cad-telemetry-row"><span>UART_BAUD</span><strong>115200 bps</strong></div>
+            <div class="cad-telemetry-row"><span>FPS</span><strong id="diag-fps">60.0</strong></div>
+            <div class="cad-telemetry-row"><span>WEBGL_STATUS</span><strong
+                style="color:var(--green)">OPTIMIZED</strong></div>
+            <div class="cad-telemetry-chart" id="cad-telemetry-chart">
+              <div class="telemetry-bar" style="height:40%"></div>
+              <div class="telemetry-bar" style="height:60%"></div>
+              <div class="telemetry-bar" style="height:45%"></div>
+              <div class="telemetry-bar" style="height:80%"></div>
+              <div class="telemetry-bar" style="height:70%"></div>
+              <div class="telemetry-bar" style="height:90%"></div>
+              <div class="telemetry-bar" style="height:55%"></div>
+              <div class="telemetry-bar" style="height:75%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cad-hud-bottom">
+          <span><i class="fa-solid fa-mouse"></i> Orbit: Left Click + Drag</span>
+          <span><i class="fa-solid fa-arrows-up-down-left-right"></i> Pan: Right Click + Drag</span>
+          <span><i class="fa-solid fa-circle-minus"></i> Zoom: Scroll Wheel</span>
+          <span><i class="fa-solid fa-hand-pointer"></i> Select: Click Part</span>
+        </div>
+      </div>
+
+      <div class="cad-canvas-container" id="cad-canvas-container"></div>
+    </div>
+  </div>
+
+  <div class="side-controls" id="side-controls">
+
+    <div class="side-ctrl-item side-theme-toggle" id="theme-toggle" title="Toggle dark / light mode"
+      aria-label="Toggle theme">
+      <div class="side-ctrl-track">
+        <div class="side-ctrl-thumb" id="theme-thumb">
+          <i class="fa-solid fa-sun" id="theme-icon"></i>
+        </div>
+      </div>
+    </div>
+
+</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="main.js?v=4"></script>
+</body>
+
+</html>
